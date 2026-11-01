@@ -333,12 +333,37 @@ h1, h2, h3 { text-wrap: balance; }
   border-bottom-color: var(--accent);
 }
 
+/* 当前所在章节 */
+.nav-links a.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* 联系：全页唯一一个"动作"，给它唯一的按钮形态 */
+.nav-links a.nav-cta,
+.nav-links a.nav-cta:hover {
+  color: var(--ink);
+  border: 1px solid var(--rule-dark);
+  border-radius: 999px;
+  padding: 4px 12px;
+  letter-spacing: 0.1em;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.nav-links a.nav-cta:hover,
+.nav-links a.nav-cta.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
 @media (max-width: 600px) {
   .nav-inner { height: 52px; gap: 12px; }
   .nav-logo { height: 21px; }
   .nav-brand { gap: 8px; font-size: 1rem; }
   .nav-links { gap: 11px; }
   .nav-links a { font-size: 0.74rem; letter-spacing: 0.04em; }
+  .nav-links a.nav-cta { padding: 3px 9px; letter-spacing: 0.06em; }
 }
 
 /* 320px 级别的极窄屏：只留签名，不放名字，保证六个导航项不折行 */
@@ -1131,6 +1156,32 @@ h1, h2, h3 { text-wrap: balance; }
   line-height: 1.85;
   color: var(--ink);
   max-width: 760px;
+}
+
+/* 宽屏：七个阶段排成一行，一条线要看得见才有意义；
+   窄屏才退成横向滑动 */
+@media (min-width: 960px) {
+  .trip-scroll {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: clamp(10px, 1.3vw, 16px);
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+
+  .trip-card { flex: none; }
+
+  .trip-card .hours { font-size: 1.55rem; }
+
+  .trip-card .hours small {
+    display: block;
+    margin: 4px 0 0;
+  }
+
+  .trip-card p { font-size: 0.86rem; }
+
+  .trip-hint { display: none; }
 }
 
 /* ---------- 07 FAQ ---------- */

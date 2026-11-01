@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
-<link rel="stylesheet" href="style.css?v=202610301600">
+<link rel="stylesheet" href="style.css?v=202611012115">
 <style>
   .res-main {
     max-width: 820px;
@@ -173,7 +173,7 @@
       if (!arr || !arr.length) return;
       arr.sort(function (a, b) { return naturalSort(a.name, b.name); });
 
-      html += '<section class="res-group">';
+      html += '<section class="res-group" id="' + g.key + '">';
       html += '<h2 class="res-gh">' + g.label + '<span>' + arr.length + ' 份</span></h2>';
       arr.forEach(function (f) {
         var label = f.name.replace(/\.[^.]+$/, '');
@@ -190,6 +190,13 @@
     });
 
     listEl.innerHTML = html;
+
+    // 从首页卡片带 #handout / #quiz / #notes 过来时，跳到对应分组。
+    // 内容是异步渲染的，浏览器自己不会滚，得手动来一次。
+    if (location.hash) {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
   }
 
   function load() {

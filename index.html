@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="preload" href="assets/fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202610301600">
+<link rel="stylesheet" href="style.css?v=202611012115">
 <!--
   设计方法参考：ESTHER不二 · esther-design-system
   https://github.com/esthersjw/esther-design-system
@@ -33,10 +33,10 @@
     <div class="nav-links">
       <a href="#story">来路</a>
       <a href="#program">计划</a>
-      <a href="#method">教学</a>
+      <a href="#marks">方案</a>
+      <a href="#trip">路径</a>
       <a href="#faq">问答</a>
-      <a href="#materials">资料</a>
-      <a href="#contact">联系</a>
+      <a class="nav-cta" href="#contact">联系</a>
     </div>
   </div>
 </nav>
@@ -295,29 +295,39 @@
 
     <div class="trip-scroll reveal">
       <div class="trip-card">
-        <span class="phase">初二上 · 寒假</span>
-        <span class="hours">27<small>课时</small></span>
-        <p>初中化学起步，建立学习习惯。</p>
+        <span class="phase">初二上</span>
+        <span class="hours">15<small>课时</small></span>
+        <p>初中化学起步，<br>建立学习习惯</p>
       </div>
       <div class="trip-card">
-        <span class="phase">初二下 · 暑假</span>
-        <span class="hours">38<small>课时</small></span>
-        <p>无机原理打底，开始高频测评。</p>
+        <span class="phase">初二寒假</span>
+        <span class="hours">12<small>课时</small></span>
+        <p>初中化学收口，<br>高中化学起步</p>
+      </div>
+      <div class="trip-card">
+        <span class="phase">初二下</span>
+        <span class="hours">18<small>课时</small></span>
+        <p>无机原理打底，<br>开始高频测评</p>
+      </div>
+      <div class="trip-card">
+        <span class="phase">初二暑假</span>
+        <span class="hours">20<small>课时</small></span>
+        <p>气体到电化学，<br>暑期集中推进</p>
       </div>
       <div class="trip-card">
         <span class="phase">初三上</span>
         <span class="hours">120<small>课时</small></span>
-        <p>原理深化与结构化学。</p>
+        <p>原理深化，<br>结构化学</p>
       </div>
       <div class="trip-card">
         <span class="phase">初三寒假</span>
         <span class="hours">12<small>课时</small></span>
-        <p>有机化学开始。</p>
+        <p>有机化学开始</p>
       </div>
       <div class="trip-card">
         <span class="phase">初三下</span>
         <span class="hours">106<small>课时</small></span>
-        <p>有机推进，春季联考，向初赛收口。</p>
+        <p>有机推进，<br>春季联考，<br>向初赛收口</p>
       </div>
     </div>
 
@@ -406,7 +416,7 @@
   <div class="container">
     <div class="footer-inner">
       <span>赵曼辰 · 山东省实验中学化学竞赛教练</span>
-      <span>化学竞赛人才培养计划 · 2026</span>
+      <span><a href="resources.html">讲义与习题</a> · <a href="plan/plan-web.html" target="_blank" rel="noopener">化学竞赛人才培养计划</a> · 2026</span>
     </div>
   </div>
 </footer>
@@ -421,6 +431,25 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+
+  // 导航高亮当前章节
+  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  var spyTargets = [];
+  Array.prototype.forEach.call(navLinks, function (a) {
+    var sec = document.querySelector(a.getAttribute('href'));
+    if (sec) spyTargets.push({ link: a, el: sec });
+  });
+  if (spyTargets.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        spyTargets.forEach(function (t) {
+          t.link.classList.toggle('active', t.el === e.target);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spyTargets.forEach(function (t) { spy.observe(t.el); });
   }
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
