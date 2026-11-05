@@ -6,7 +6,7 @@
 /* 中文衬线：Noto Serif SC（SIL OFL），按本站字符集子集化，574 字 / 单字重 177KB */
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("assets/fonts/noto-serif-sc-400.woff2") format("woff2");
+  src: url("assets/fonts/noto-serif-sc-400.woff2?v=202611051450") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("assets/fonts/noto-serif-sc-600.woff2") format("woff2");
+  src: url("assets/fonts/noto-serif-sc-600.woff2?v=202611051450") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -659,10 +659,6 @@ h1, h2, h3 { text-wrap: balance; }
 /* ---------- 04 培养计划 ---------- */
 
 .nb { white-space: nowrap; }
-
-@media (max-width: 760px) {
-  .nb { white-space: normal; }
-}
 
 .program-lead {
   font-family: var(--serif);
