@@ -468,6 +468,39 @@ h1, h2, h3 { text-wrap: balance; }
 
 .deg-list .deg-school { grid-row: 1 / span 2; }
 
+/* 02 标题即方案入口 */
+.h2-entry a {
+  color: inherit;
+  display: inline;
+  border-bottom: 0;
+}
+
+.h2-entry a:hover {
+  color: inherit;
+  border-bottom-color: transparent;
+}
+
+.h2-hint {
+  display: inline-block;
+  margin-left: 1em;
+  padding-bottom: 3px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  vertical-align: 0.55em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rule-dark);
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.h2-entry a:hover .h2-hint,
+.h2-hint:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
 /* ---------- 02 故事 ---------- */
 
 .story-layout { display: block; }
@@ -852,27 +885,54 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* 资料下载条 */
 .doc-row {
-  margin-top: clamp(26px, 3.6vw, 40px);
+  margin-top: clamp(30px, 4vw, 44px);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 16px;
+  align-items: center;
+  gap: 10px 18px;
 }
 
 .doc-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
 
-.doc-link {
+/* 方案入口：一个动作给按钮形态，下载降为次级 */
+.doc-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--serif);
-  font-size: clamp(0.96rem, 1.9vw, 1.06rem);
+  font-size: 0.92rem;
   font-weight: 600;
-  border-bottom: 1px solid var(--accent-soft);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  border: 1px solid var(--rule-dark);
+  border-radius: 999px;
+  padding: 7px 17px;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
 }
 
-.doc-sep { color: var(--rule-dark); }
+.doc-cta:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.doc-sub {
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--rule-dark);
+  padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.doc-sub:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
 
 
 /* ---------- 04 资料 ---------- */
