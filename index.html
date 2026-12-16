@@ -9,18 +9,310 @@
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="赵曼辰 · 化学竞赛教练">
-<meta property="og:description" content="我走过的路，沉淀成了一套培养计划。">
+<meta property="og:description" content="为热爱化学的孩子，铺一条通往卓越的路。">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="preload" href="assets/fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202611052101">
+<link rel="stylesheet" href="style.css?v=202611101126">
 <!--
   设计方法参考：ESTHER不二 · esther-design-system
   https://github.com/esthersjw/esther-design-system
   许可：CC BY-NC-SA 4.0
   说明：仅借鉴其布局方法论与场景规范，未使用其模板与组件代码。
 -->
+<style>
+/* ==========================================================================
+   首屏横幅版（仅 index-banner.html 使用，不改动 style.css）
+   横幅照片位：
+     桌面 / 平板  照片/banner.jpg        横版 9:5（2880×1600；人物已右移，左侧留白供文字）
+     手机 ≤600px  照片/banner-mobile.jpg 4:3（1600×1200；无此文件时自动用 banner.jpg）
+   换图：把新图命名为 照片/banner.jpg 即可覆盖；想调构图，改下面两个变量：
+     --banner-pos    桌面端 object-position（默认 100% 42%，靠右对齐保住手部）
+     --banner-pos-m  手机端 object-position（默认 100% 42%）
+   ========================================================================== */
+@font-face {
+  font-family: "Noto Serif SC Banner";
+  src: url("assets/fonts/banner/noto-serif-sc-400.woff2?v=20261216") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif SC Banner";
+  src: url("assets/fonts/banner/noto-serif-sc-600.woff2?v=20261216") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC Home";
+  src: url("assets/fonts/home/noto-sans-sc-home.woff2?v=20261216") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 字体方案 E（仅本页生效，不改 style.css 与其他页面）：
+   标题 = 华文中宋（Windows 系统字体，缺失时回退 Noto Serif SC）
+   界面与正文 = 思源黑体（Noto Sans SC 子集） */
+:root {
+  --serif: "STZhongsong", "华文中宋", "Noto Serif SC Banner", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --sans: "Noto Sans SC Home", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+/* 华文中宋只有常规字重，关掉伪粗体，避免标题被浏览器加粗变形 */
+body { font-synthesis-weight: none; }
+
+.hero-banner {
+  --banner-pos: 100% 42%;
+  --banner-pos-m: 100% 42%;
+  position: relative;
+  display: block;
+  min-height: clamp(560px, calc(100vh - 56px), 860px);
+  min-height: clamp(560px, calc(100svh - 56px), 860px);
+  padding: 0;
+  border-bottom: 0;
+  background: #14181c;
+  color: #F7F5F0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-media { position: absolute; inset: 0; z-index: 0; background: #14181c; }
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--banner-pos);
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.hero-banner.has-photo .hero-photo { opacity: 1; }
+
+/* 左侧压暗，保证文字在照片上可读；右侧保持通透 */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8,10,13,.93) 0%, rgba(8,10,13,.82) 26%, rgba(8,10,13,.5) 44%, rgba(8,10,13,.1) 64%, rgba(8,10,13,0) 80%),
+    linear-gradient(0deg, rgba(8,10,13,.42) 0%, rgba(8,10,13,0) 24%);
+}
+
+/* 还没放照片时的占位背景 */
+.hero-banner:not(.has-photo) .hero-media {
+  background:
+    radial-gradient(900px 520px at 76% 18%, rgba(96,116,134,.42), transparent 62%),
+    linear-gradient(135deg, #1b2228 0%, #11161a 60%, #0b0e11 100%);
+}
+.hero-banner:not(.has-photo) .hero-shade {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 11px, rgba(255,255,255,.022) 11px 12px),
+    linear-gradient(90deg, rgba(8,10,13,.5) 0%, rgba(8,10,13,.12) 55%, rgba(8,10,13,0) 100%);
+}
+
+.hero-photo-ph { display: none; }
+.hero-banner:not(.has-photo) .hero-photo-ph {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: absolute;
+  z-index: 1;
+  top: clamp(22px, 4vh, 36px);
+  right: clamp(22px, 5vw, 52px);
+  max-width: min(350px, 42vw);
+  padding: 11px 15px 12px;
+  border: 1px dashed rgba(255,255,255,.34);
+  background: rgba(8,10,13,.42);
+  color: rgba(255,255,255,.82);
+  font-size: .74rem;
+  line-height: 1.65;
+  letter-spacing: .02em;
+  text-align: left;
+}
+.hero-photo-ph .ph-idx { color: rgba(255,255,255,.55); font-size: .64rem; letter-spacing: .16em; }
+.hero-photo-ph strong { font-family: var(--serif); font-weight: 600; font-size: .92rem; letter-spacing: .06em; color: #fff; }
+.hero-photo-ph code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .72rem;
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  padding: 1px 5px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: clamp(560px, calc(100vh - 56px), 860px);
+  min-height: clamp(560px, calc(100svh - 56px), 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(44px, 6vh, 76px) clamp(24px, 6vw, 112px);
+}
+/* 让出右侧人物；正文列宽随视口收窄 */
+.hero-copy { max-width: 640px; }
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 clamp(18px, 2.6vh, 28px);
+}
+.hero-kicker-name {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: #fff;
+}
+.hero-kicker-dot { width: 26px; height: 1px; background: rgba(255,255,255,.5); }
+.hero-kicker-role { font-size: .76rem; letter-spacing: .2em; color: rgba(247,245,240,.78); }
+
+.hero-banner .hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.9vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: .02em;
+  color: #fff;
+  margin: 0 0 clamp(18px, 2.8vh, 28px);
+  text-shadow: 0 2px 24px rgba(0,0,0,.3);
+}
+.hero-banner .hero-role {
+  margin: 0 0 clamp(24px, 3.6vh, 36px);
+  font-size: .82rem;
+  letter-spacing: .06em;
+  color: rgba(247,245,240,.6);
+}
+
+.hero-banner .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: .78rem;
+  letter-spacing: .06em;
+}
+.hero-banner .hero-actions a.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--serif);
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.hero-banner .hero-actions a.hero-btn-primary { background: #F7F5F0; border-color: #F7F5F0; color: #12161a; }
+.hero-banner .hero-actions a.hero-btn-primary:hover { background: #fff; border-color: #fff; color: #0A0C0F; transform: translateY(-1px); }
+.hero-banner .hero-actions a.hero-btn-ghost { background: rgba(8,10,13,.28); border-color: rgba(255,255,255,.55); color: #fff; }
+.hero-banner .hero-actions a.hero-btn-ghost:hover { background: rgba(247,245,240,.16); border-color: #fff; color: #fff; }
+
+/* 横幅之下：基本信息（首屏到 01 来路的过渡带） */
+.hero-foot {
+  background: linear-gradient(180deg, #F9F8F5 0%, var(--paper) 80%);
+}
+.hero-foot .hero-facts {
+  display: grid;
+  grid-template-columns: 1.45fr 1.25fr .85fr;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: 22px 0 20px;
+  font-size: .86rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.hero-foot .hero-fact { min-width: 0; padding: 0 clamp(16px, 2.2vw, 28px); border-left: 1px solid var(--rule); }
+.hero-foot .hero-fact:first-child { padding-left: 0; border-left: 0; }
+.hero-foot .hero-fact:last-child { padding-right: 0; }
+.hero-foot .hero-facts dt { margin-bottom: 2px; color: var(--ink-faint); font-size: .7rem; letter-spacing: .16em; }
+.hero-foot .hero-facts dd { margin: 0; color: var(--ink-soft); }
+.hero-foot .hero-facts dd b { color: var(--ink); font-weight: 600; }
+.hero-foot .hero-facts a { color: var(--ink-soft); border-bottom-color: var(--rule-dark); }
+.hero-foot .hero-facts a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* 01 来路：与信息条共用一条章节分隔线 */
+#story { padding-top: clamp(28px, 4vh, 42px); }
+#story .container { position: relative; }
+#story .eyebrow {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+#s1 .story-split > .split-figure { margin-top: 0; }
+
+/* 平板 / 手机：照片在上、文字在下，横图不再被竖屏硬裁 */
+@media (max-width: 960px) {
+  .hero-banner { min-height: 0; background: var(--paper); color: var(--ink); }
+  .hero-media { position: relative; inset: auto; aspect-ratio: 16 / 10; height: auto; overflow: hidden; }
+  .hero-photo { position: absolute; inset: 0; object-position: var(--banner-pos-m); }
+  .hero-shade { background: linear-gradient(180deg, rgba(8,10,13,.22) 0%, rgba(8,10,13,0) 24%, rgba(8,10,13,.12) 100%); }
+  .hero-banner:not(.has-photo) .hero-photo-ph {
+    top: 50%;
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    max-width: 86%;
+    width: max-content;
+    text-align: center;
+  }
+  .hero-inner { display: block; min-height: 0; padding: 26px clamp(22px, 5vw, 52px) 30px; }
+  .hero-copy { max-width: none; }
+  .hero-banner .hero-title { color: var(--ink); text-shadow: none; font-size: clamp(1.7rem, 5.4vw, 2.35rem); line-height: 1.36; margin-bottom: 14px; }
+  .hero-kicker { margin-bottom: 14px; gap: 8px 12px; }
+  .hero-kicker-name { color: var(--ink); font-size: 1rem; }
+  .hero-kicker-dot { background: var(--rule-dark); }
+  .hero-kicker-role { color: var(--ink-faint); }
+  .hero-banner .hero-role { color: var(--ink-faint); margin-bottom: 22px; }
+  .hero-banner .hero-actions a.hero-btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .hero-banner .hero-actions a.hero-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .hero-banner .hero-actions a.hero-btn-ghost { background: transparent; border-color: var(--rule-dark); color: var(--ink); }
+  .hero-banner .hero-actions a.hero-btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+}
+
+/* 平板竖屏及以下：三条信息改为纵向排列，避免邮箱挤出栏外 */
+@media (max-width: 900px) {
+  .hero-foot .hero-facts { grid-template-columns: 1fr; padding: 18px 0 22px; }
+  .hero-foot .hero-fact { padding: 0; border-left: 0; }
+  .hero-foot .hero-fact + .hero-fact { margin-top: 10px; }
+}
+
+@media (max-width: 600px) {
+  .hero-media { aspect-ratio: 4 / 3; }
+  .hero-banner .hero-title { font-size: clamp(1.62rem, 7.3vw, 2.05rem); }
+  .hero-banner .hero-actions { gap: 10px; }
+  .hero-banner .hero-actions a.hero-btn { flex: 1 1 100%; min-height: 48px; }
+  #story { padding-top: 22px; }
+  #story .eyebrow { margin-bottom: 22px; padding-bottom: 12px; }
+}
+
+/* 桌面宽屏：首屏文字块整体右移，使其视觉中心大致落在「页面左边界 — 人物肩线」的中点；
+   1150px 以下右移会贴近人物肩部，保持原内边距不动 */
+@media (min-width: 1150px) {
+  .hero-inner { padding-left: max(7.65vw, calc(28.3vw - 318px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .hero-banner .hero-actions a.hero-btn { transition: none; }
+}
+</style>
 </head>
 <body id="top">
 
@@ -43,42 +335,59 @@
 
 
 
-<!-- ==================== 首屏 ==================== -->
-<header class="hero">
-  <div class="container">
-    <div class="hero-grid">
+<!-- ==================== 首屏（横幅版） ==================== -->
+<header class="hero hero-banner" id="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-photo" id="heroPhoto"
+         src="%E7%85%A7%E7%89%87/banner.jpg" alt="" decoding="async" fetchpriority="high"
+         onload="this.closest('.hero-banner').classList.add('has-photo')">
+    <div class="hero-shade"></div>
+    <div class="hero-photo-ph" id="heroPhotoPh">
+      <span class="ph-idx">PH-01 · 首屏横幅</span>
+      <strong>横幅照片位</strong>
+      <span>把横版照片放到 <code>照片/banner.jpg</code>（建议 16:9 或 3:2，宽 ≥ 2400px）；<br>手机可另放 <code>照片/banner-mobile.jpg</code>（4:3）。</span>
+    </div>
+  </div>
 
-      <div class="hero-portrait">
-        <div class="photo-frame">
-          <img src="assets/portrait.jpg" alt="赵曼辰肖像"
-               onerror="this.parentNode.classList.add('is-empty');this.remove();">
-          <div class="photo-ph">
-            <span class="ph-idx">PH-01</span>
-            <span class="ph-label">肖像照片</span>
-            <span class="ph-hint">放入 assets/portrait.jpg<br>建议 3:4 竖版</span>
-          </div>
-        </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker">
+        <span class="hero-kicker-name">赵曼辰</span>
+        <span class="hero-kicker-dot" aria-hidden="true"></span>
+        <span class="hero-kicker-role">山东省实验中学化学竞赛教练</span>
+      </p>
+
+      <h1 class="hero-title">为热爱化学的孩子，<br>铺一条通往卓越的路。</h1>
+
+      <p class="hero-role"><span>北京大学化学与分子工程学院校友</span></p>
+
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="#contact">预约谈话 <span aria-hidden="true">→</span></a>
+        <a class="hero-btn hero-btn-ghost" href="plan/plan-web.html" target="_blank" rel="noopener">化学竞赛人才培养计划 <span aria-hidden="true">→</span></a>
       </div>
-
-      <div class="hero-info">
-        <p class="eyebrow">化学竞赛教练</p>
-        <h1>赵曼辰</h1>
-        <p class="hero-role"><span>山东省实验中学</span><span class="hero-role-sep">·</span><span>北京大学化学与分子工程学院校友</span></p>
-        <p class="hero-quote">我走过的路，<br>沉淀成了一套培养计划。</p>
-
-        <dl class="facts">
-          <dt>学位</dt>
-          <dd class="deg-list"><span class="deg-school">北京大学</span><span>应用化学　理学学士</span><span>文物保护技术　历史学学士（双学位）</span></dd>
-          <dt>奖项</dt>
-          <dd>第 32 届中国化学奥林匹克决赛　<b>金牌</b></dd>
-          <dt>邮箱</dt>
-          <dd><a href="mailto:zhaomanccc@outlook.com">zhaomanccc@outlook.com</a></dd>
-        </dl>
-      </div>
-
     </div>
   </div>
 </header>
+
+<!-- 横幅之下：基本信息 -->
+<section class="hero-foot" aria-label="基本信息">
+  <div class="container">
+    <dl class="facts hero-facts">
+      <div class="hero-fact">
+        <dt>学位</dt>
+        <dd class="deg-list"><span class="deg-school">北京大学</span><span>应用化学　理学学士</span><span>文物保护技术　历史学学士（双学位）</span></dd>
+      </div>
+      <div class="hero-fact">
+        <dt>奖项</dt>
+        <dd>第 32 届中国化学奥林匹克决赛　<b>金牌</b></dd>
+      </div>
+      <div class="hero-fact">
+        <dt>邮箱</dt>
+        <dd><a href="mailto:zhaomanccc@outlook.com">zhaomanccc@outlook.com</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
 
 <!-- ==================== 01 来路 ==================== -->
 <section class="section" id="story">
@@ -89,7 +398,6 @@
             <div class="story-body">
 
         <article class="story-item" id="s1">
-          <span class="story-time">2017 — 2018</span>
           <div class="story-split">
             <div class="split-text">
               <p class="first">2017 年 9 月，我高二，第一次去考化学竞赛初赛，省二。</p>
@@ -409,7 +717,7 @@
   <div class="container">
     <p class="eyebrow">08 — 联系</p>
     <p class="contact-line">如果想聊聊孩子的化学学习，<br>欢迎预约。</p>
-    <a class="contact-email" href="mailto:zhaomanccc@outlook.com">zhaomanccc@outlook.com</a>
+    <a href="mailto:zhaomanccc@outlook.com">zhaomanccc@outlook.com</a>
     <p class="contact-note">来信请注明：孩子姓名、就读学校、联系方式</p>
   </div>
 </section>
@@ -471,6 +779,44 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
+})();
+</script>
+
+<script>
+/* 横幅照片：按候选顺序查找，找不到就保留占位提示。
+   手机（≤600px）优先用 banner-mobile.jpg，其余情况用 banner.jpg；都没有时退回原图 165.jpg。 */
+(function () {
+  var hero = document.getElementById('hero');
+  var img = document.getElementById('heroPhoto');
+  if (!hero || !img) return;
+
+  var DIR = '%E7%85%A7%E7%89%87/';
+  var WIDE = ['banner.jpg', 'banner.jpeg', 'banner.webp', '165.jpg'];
+  var NARROW = ['banner-mobile.jpg', 'banner-mobile.jpeg', 'banner-mobile.webp'].concat(WIDE);
+  var mq = window.matchMedia('(max-width: 600px)');
+
+  function load(i) {
+    var names = mq.matches ? NARROW : WIDE;
+    if (i >= names.length) {
+      hero.classList.remove('has-photo');
+      return;
+    }
+    img.onload = function () { hero.classList.add('has-photo'); };
+    img.onerror = function () { load(i + 1); };
+    img.src = DIR + names[i];
+  }
+  load(0);
+
+  var timer;
+  function onChange() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      hero.classList.remove('has-photo');
+      load(0);
+    }, 120);
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onChange);
+  else if (mq.addListener) mq.addListener(onChange);
 })();
 </script>
 
