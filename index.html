@@ -308,6 +308,12 @@ body { font-synthesis-weight: none; }
   .hero-inner { padding-left: max(7.65vw, calc(28.3vw - 318px)); }
 }
 
+/* 961–1330px：三个入口挤一行会压到人物，限宽让第三个入口换到第二行 */
+@media (min-width: 961px) and (max-width: 1330px) {
+  .hero-banner .hero-actions { max-width: 400px; gap: 10px 12px; }
+  .hero-banner .hero-actions a.hero-btn { padding: 0 20px; font-size: .9rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-photo,
   .hero-banner .hero-actions a.hero-btn { transition: none; }
@@ -364,6 +370,7 @@ body { font-synthesis-weight: none; }
       <div class="hero-actions">
         <a class="hero-btn hero-btn-primary" href="#contact">预约谈话 <span aria-hidden="true">→</span></a>
         <a class="hero-btn hero-btn-ghost" href="plan/plan-web.html" target="_blank" rel="noopener">化学竞赛人才培养计划 <span aria-hidden="true">→</span></a>
+        <a class="hero-btn hero-btn-ghost" href="resources.html">习题与讲义 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
