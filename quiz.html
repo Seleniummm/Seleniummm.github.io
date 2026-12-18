@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>在线测试 · 赵曼辰</title>
+<meta name="description" content="几套测试题，做完当场出分，每题有解析。可以用访客身份做，也可以登录后保存成绩。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="style.css?v=202612181615">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo.png" alt="赵曼辰">
+      <span>赵曼辰</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">主页</a>
+    </div>
+  </div>
+</nav>
+
+<main class="quiz-main">
+  <a class="qz-back" href="index.html" id="qz-back">← 返回主页</a>
+
+  <header class="quiz-head">
+    <p class="quiz-eyebrow" id="quiz-eyebrow"></p>
+    <h1 class="quiz-title" id="quiz-title"></h1>
+    <p class="quiz-sub" id="quiz-sub"></p>
+    <div class="quiz-meta" id="quiz-meta"></div>
+  </header>
+
+  <div class="qz-id" id="qz-id">
+    <p class="qz-id-now" id="qz-id-now"></p>
+    <button class="qz-link" id="qz-id-act" type="button"></button>
+  </div>
+  <div class="qz-id-form" id="qz-id-form" hidden></div>
+
+  <div class="quiz-lint" id="quiz-lint" hidden></div>
+
+  <div class="desk" id="qz-list" hidden></div>
+
+  <p class="qz-resumed" id="qz-resumed" hidden>已恢复上次的作答。<button class="qz-link" id="qz-reset" type="button">重新开始</button></p>
+
+  <div class="qz-bar" id="qz-bar">
+    <div class="qz-bar-in">
+      <span id="qz-progress">已答 0 / 0</span>
+      <button class="qz-btn" id="qz-submit" type="button">交卷</button>
+    </div>
+    <div class="qz-track"><div class="qz-fill" id="qz-fill"></div></div>
+  </div>
+
+  <div id="qz-result" hidden></div>
+
+  <form class="qz-paper" id="qz-paper" novalidate></form>
+
+  <div class="qz-end" id="qz-end" hidden>
+    <button class="qz-btn" id="qz-again" type="button">再做一次</button>
+  </div>
+
+  <p class="quiz-foot" id="quiz-foot"></p>
+</main>
+
+<noscript>
+  <div class="quiz-main"><p class="quiz-sub">这套题需要开启 JavaScript。也可以直接来信索要题目：zhaomanccc@outlook.com</p></div>
+</noscript>
+
+<script src="quiz-index.js?v=202611101126"></script>
+<script src="quiz-data.js?v=202611101126"></script>
+<script src="app.js?v=202611101126"></script>
+<script src="quiz.js?v=202611101126"></script>
+
+</body>
+</html>

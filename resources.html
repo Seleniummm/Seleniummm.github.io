@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
-<link rel="stylesheet" href="style.css?v=202612181538">
+<link rel="stylesheet" href="style.css?v=202612181615">
 <style>
   .res-main {
     max-width: 820px;
@@ -133,14 +133,14 @@
   // 注意：Gitee raw 的 Content-Type 是 octet-stream，点击即下载
   var BASE = 'https://gitee.com/Seleniummm/materials/raw/master/';
   var GROUPS = [
-    { key: 'plan',    label: '培养计划', re: /^plan(\.pdf)?$/i },
+    { key: 'plan',    label: '培养工程', re: /^plan(\.pdf)?$/i },
     { key: 'handout', label: '讲义', re: /^(handout|jiangyi|lecture)/i },
     { key: 'quiz',    label: '测验', re: /^(quiz|test|ceyan)/i },
     { key: 'notes',   label: '手稿', re: /^(note|notes|draft|shougao|manuscript)/i }
   ];
 
   // 文件名不好看时在这里换成中文
-  var LABELS = { 'plan.pdf': '化学竞赛人才培养计划（12 页）' };
+  var LABELS = { 'plan.pdf': '拔尖创新人才早期贯通培养工程——化学竞赛方向' };
 
   var listEl = document.getElementById('list');
   var tipEl = document.getElementById('tip');

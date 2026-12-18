@@ -1244,12 +1244,15 @@ h1, h2, h3 { text-wrap: balance; }
   font-size: clamp(1.125rem, 2.2vw, 1.25rem);
   line-height: 1.85;
   color: var(--ink);
-  max-width: 760px;
+  max-width: none;
 }
 
 /* 宽屏：七个阶段排成一行，一条线要看得见才有意义；
    窄屏才退成横向滑动 */
 @media (min-width: 960px) {
+  /* 结语保持单行，不随 760px 行宽折行（窄屏仍按容器自然换行） */
+  .trip-note { white-space: nowrap; }
+
   .trip-scroll {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
