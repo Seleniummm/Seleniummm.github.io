@@ -52,6 +52,20 @@
   --sans:  "Inter", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --w: 1040px;
+
+  /* 字号阶梯（首页 index.html 的组件字号在页内单独定义，不用这里的变量）
+     xs 12px    眉题、编号、标签、脚注、条款小字
+     sm 14px    辅助文字、按钮、链接、提示、表单小注
+     base 16px  正文、选项、输入框（输入框保持 16px，低于此值 iOS 聚焦会放大整页）
+     lg 18px    导语、小节/卡片标题、题干
+     xl         编号/代码等中等展示数字
+     title      页面主标题 */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 3.4vw, 1.5rem);
+  --fs-title: clamp(1.875rem, 4.4vw, 2.5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -103,7 +117,7 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .section { padding: clamp(64px, 9vh, 116px) 0; }
 
 .eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.18em;
   color: var(--accent);
   margin: 0 0 1.1em;
@@ -113,7 +127,7 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 h2 {
   font-family: var(--serif);
-  font-size: clamp(1.42rem, 3vw, 2rem);
+  font-size: clamp(1.6rem, 3.3vw, 2.25rem);
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: 0.01em;
@@ -122,7 +136,7 @@ h2 {
 
 h3 {
   font-family: var(--serif);
-  font-size: clamp(1.02rem, 1.8vw, 1.16rem);
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
   font-weight: 600;
   line-height: 1.6;
   margin: 0 0 0.55em;
@@ -131,8 +145,14 @@ h3 {
 p { margin: 0 0 1.25em; }
 p:last-child { margin-bottom: 0; }
 
+/* 首页主内容区（01–08 节）正文字号：整体比首页首屏/导航正文大一档；
+   子页不包含这些 id，不受影响 */
+#story, #program, #marks, #method, #trip, #faq, #materials, #contact {
+  font-size: 1.125rem;
+}
+
 .lead {
-  font-size: 1rem;
+  font-size: 1.125rem;
   color: var(--ink-soft);
   line-height: 1.9;
   max-width: 760px;
@@ -186,7 +206,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .strong-line {
   font-family: var(--serif);
-  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.4rem);
   line-height: 1.85;
   color: var(--ink);
 }
@@ -241,19 +261,19 @@ h1, h2, h3 { text-wrap: balance; }
 
 .ph-idx {
   font-family: var(--serif);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
 
 .ph-label {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
 }
 
 .ph-hint {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.03em;
   color: var(--ink-faint);
   line-height: 1.6;
@@ -265,7 +285,7 @@ h1, h2, h3 { text-wrap: balance; }
 .ratio-16-10{ aspect-ratio: 16 / 10; }
 
 .photo-caption {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.7;
   color: var(--ink-faint);
   letter-spacing: 0.03em;
@@ -495,7 +515,7 @@ h1, h2, h3 { text-wrap: balance; }
   margin-left: 1em;
   padding-bottom: 3px;
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
@@ -579,7 +599,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .story-big {
   font-family: var(--serif);
-  font-size: clamp(1.1rem, 2.3vw, 1.34rem);
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
   line-height: 1.75;
   color: var(--ink);
   font-weight: 600;
@@ -610,7 +630,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .split-figure .photo-caption {
   margin-top: 11px;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.75;
   color: var(--ink-faint);
   letter-spacing: 0.01em;
@@ -644,7 +664,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .photo-set-note {
   grid-column: 1 / -1;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--ink-faint);
   letter-spacing: 0.03em;
   line-height: 1.7;
@@ -705,7 +725,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .program-lead {
   font-family: var(--serif);
-  font-size: clamp(1rem, 2.1vw, 1.14rem);
+  font-size: clamp(1.125rem, 2.35vw, 1.25rem);
   line-height: 1.95;
   font-weight: 600;
   color: var(--ink);
@@ -714,7 +734,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .program-pivot {
-  font-size: clamp(0.96rem, 2vw, 1.04rem);
+  font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
   font-weight: 400;
   color: var(--ink-soft);
   margin: clamp(14px, 2vw, 20px) 0 0;
@@ -724,7 +744,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .module-title {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--accent);
@@ -745,7 +765,7 @@ h1, h2, h3 { text-wrap: balance; }
   gap: 10px;
   padding: 9px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -754,7 +774,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .m-num {
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -763,7 +783,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .program-note-inline {
   margin: 12px 0 1.5em;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--ink-faint);
   line-height: 1.85;
   max-width: 760px;
@@ -772,7 +792,7 @@ h1, h2, h3 { text-wrap: balance; }
 .program-goal {
   margin-top: clamp(30px, 4vw, 44px);
   font-family: var(--serif);
-  font-size: clamp(0.98rem, 2vw, 1.04rem);
+  font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
   line-height: 1.9;
   color: var(--ink);
   padding: clamp(18px, 2.4vw, 24px) clamp(20px, 2.8vw, 28px);
@@ -846,7 +866,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .map-unit {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.22em;
   color: var(--ink-faint);
   margin-top: 12px;
@@ -868,7 +888,7 @@ h1, h2, h3 { text-wrap: balance; }
 .mark-idx {
   display: block;
   font-family: var(--serif);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.12em;
   color: var(--accent);
   margin-bottom: 12px;
@@ -878,7 +898,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .mark-card p {
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.85;
 }
 
@@ -891,7 +911,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .mark-wide h3 { margin-bottom: 0.5em; color: var(--ink-soft); }
-.mark-wide p { color: var(--ink-soft); font-size: 0.9rem; }
+.mark-wide p { color: var(--ink-soft); font-size: 1rem; }
 
 /* 资料下载条 */
 .doc-row {
@@ -903,7 +923,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .doc-label {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
@@ -915,7 +935,6 @@ h1, h2, h3 { text-wrap: balance; }
   align-items: center;
   gap: 7px;
   font-family: var(--serif);
-  font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ink);
@@ -924,6 +943,8 @@ h1, h2, h3 { text-wrap: balance; }
   padding: 7px 17px;
   transition: color .2s ease, background-color .2s ease, border-color .2s ease;
 }
+
+.doc-cta { font-size: 1rem; }
 
 .doc-cta:hover,
 .qz-btn:hover {
@@ -934,7 +955,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .doc-sub {
   font-family: var(--serif);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   color: var(--ink-faint);
   border-bottom: 1px solid var(--rule-dark);
   padding-bottom: 2px;
@@ -974,7 +995,7 @@ h1, h2, h3 { text-wrap: balance; }
 .mat-card:hover .mat-dl { color: var(--accent); border-bottom-color: var(--accent); }
 
 .mat-kind {
-  font-size: 0.72rem;
+  font-size: 1.125rem;
   letter-spacing: 0.16em;
   color: var(--accent);
   font-weight: 500;
@@ -1019,7 +1040,7 @@ h1, h2, h3 { text-wrap: balance; }
   align-self: flex-start;
   margin-top: auto;
   font-family: var(--serif);
-  font-size: 0.9rem;
+  font-size: 1rem;
   border-bottom: 1px solid var(--accent);
   padding-bottom: 2px;
 }
@@ -1075,17 +1096,17 @@ h1, h2, h3 { text-wrap: balance; }
   align-items: center;
   justify-content: center;
   font-family: var(--serif);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--accent);
 }
 
 .step h3 { margin-bottom: 0.45em; }
-.step p { color: var(--ink-soft); font-size: 0.9rem; max-width: 46em; }
+.step p { color: var(--ink-soft); font-size: 1rem; max-width: 46em; }
 
 
 .mat-kind {
-  font-size: 0.72rem;
+  font-size: 1.125rem;
   letter-spacing: 0.16em;
   color: var(--accent);
   font-weight: 500;
@@ -1159,7 +1180,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .trip-hint {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
 }
@@ -1185,7 +1206,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .trip-card .phase {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.12em;
   color: var(--accent);
   display: block;
@@ -1194,7 +1215,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .trip-card .hours {
   font-family: var(--serif);
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-size: clamp(2rem, 4.3vw, 2.6rem);
   font-weight: 600;
   line-height: 1;
   display: block;
@@ -1203,7 +1224,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .trip-card .hours small {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--ink-faint);
@@ -1212,7 +1233,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .trip-card p {
   margin-top: 12px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--ink-soft);
   line-height: 1.8;
 }
@@ -1220,7 +1241,7 @@ h1, h2, h3 { text-wrap: balance; }
 .trip-note {
   margin-top: clamp(22px, 3vw, 34px);
   font-family: var(--serif);
-  font-size: clamp(0.98rem, 2vw, 1.1rem);
+  font-size: clamp(1.125rem, 2.2vw, 1.25rem);
   line-height: 1.85;
   color: var(--ink);
   max-width: 760px;
@@ -1240,14 +1261,14 @@ h1, h2, h3 { text-wrap: balance; }
 
   .trip-card { flex: none; }
 
-  .trip-card .hours { font-size: 1.55rem; }
+  .trip-card .hours { font-size: 1.75rem; }
 
   .trip-card .hours small {
     display: block;
     margin: 4px 0 0;
   }
 
-  .trip-card p { font-size: 0.86rem; }
+  .trip-card p { font-size: 0.9375rem; }
 
   .trip-hint { display: none; }
 }
@@ -1267,12 +1288,12 @@ h1, h2, h3 { text-wrap: balance; }
 
 .faq-item h3 {
   font-family: var(--sans);
-  font-size: 0.94rem;
+  font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 0.55em;
 }
 
-.faq-item p { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.85; }
+.faq-item p { color: var(--ink-soft); font-size: inherit; line-height: 1.85; }
 
 /* ---------- 08 联系 ---------- */
 
@@ -1286,7 +1307,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .contact-line {
   font-family: var(--serif);
-  font-size: clamp(1.16rem, 2.8vw, 1.6rem);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
   font-weight: 600;
   letter-spacing: 0.01em;
   margin: 0 0 clamp(18px, 2.6vw, 26px);
@@ -1303,7 +1324,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .contact-note {
   margin: clamp(14px, 2vw, 20px) 0 0;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   letter-spacing: 0.01em;
   line-height: 1.9;
   color: var(--ink-faint);
@@ -1375,11 +1396,12 @@ h1, h2, h3 { text-wrap: balance; }
 
   .steps { padding-left: 36px; }
   .steps::before { left: 13px; }
-  .step-num { left: -36px; width: 29px; height: 29px; font-size: 0.72rem; }
+  .step-num { left: -36px; width: 29px; height: 29px; font-size: 0.8rem; }
 }
 
 @media (max-width: 600px) {
   body { font-size: 15px; }
+  #story, #program, #marks, #method, #trip, #faq, #materials, #contact { font-size: 1.0625rem; }
   .facts { grid-template-columns: 1fr; gap: 2px; }
   .facts dt { margin-top: 6px; }
   .photo-slider .photo-frame { flex: 0 0 74%; }
@@ -1422,7 +1444,7 @@ h1, h2, h3 { text-wrap: balance; }
 .quiz-head { margin-bottom: clamp(22px, 3vw, 30px); }
 
 .quiz-eyebrow {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.16em;
   color: var(--accent);
   font-weight: 500;
@@ -1431,7 +1453,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 .quiz-title {
   font-family: var(--serif);
-  font-size: clamp(1.85rem, 4.2vw, 2.4rem);
+  font-size: var(--fs-title);
   font-weight: 600;
   line-height: 1.3;
   margin: 0 0 10px;
@@ -1439,7 +1461,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 .quiz-sub {
-  font-size: 0.92rem;
+  font-size: var(--fs-base);
   color: var(--ink-faint);
   line-height: 1.85;
   margin: 0 0 clamp(18px, 2.4vw, 24px);
@@ -1450,7 +1472,7 @@ h1, h2, h3 { text-wrap: balance; }
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  font-size: 0.76rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.08em;
   color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
@@ -1462,14 +1484,14 @@ h1, h2, h3 { text-wrap: balance; }
   margin: 20px 0;
   padding: 14px 16px;
   border-left: 2px solid var(--error);
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   line-height: 1.9;
   color: var(--error);
 }
 
 .quiz-foot {
   margin-top: clamp(30px, 4vw, 40px);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   color: var(--ink-faint);
 }
@@ -1490,7 +1512,7 @@ main.quiz-main > .qz-back,
   border-radius: 0;
   padding: 6px 0;
   font-family: var(--sans);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.06em;
   color: var(--ink-faint);
   cursor: pointer;
@@ -1507,7 +1529,7 @@ main.quiz-main > .qz-back,
   border-radius: 0;
   padding: 3px 0;
   font-family: var(--sans);
-  font-size: 0.84rem;
+  font-size: var(--fs-sm);
   color: var(--ink-faint);
   cursor: pointer;
   transition: color .2s ease, border-color .2s ease;
@@ -1520,13 +1542,14 @@ button.qz-btn {
   background: none;
   cursor: pointer;
   font-family: var(--serif);
+  font-size: var(--fs-sm);
 }
 
 .qz-btn[disabled] { opacity: .45; cursor: default; }
 
 .qz-resumed {
   margin: 0 0 14px;
-  font-size: 0.82rem;
+  font-size: var(--fs-sm);
   color: var(--ink-faint);
   display: flex;
   flex-wrap: wrap;
@@ -1550,7 +1573,7 @@ button.qz-btn {
   justify-content: space-between;
   align-items: center;
   gap: 14px;
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.1em;
   color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
@@ -1580,14 +1603,14 @@ button.qz-btn {
 
 .q-idx {
   font-family: var(--serif);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .q-badge {
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   color: var(--ink-faint);
 }
@@ -1595,7 +1618,7 @@ button.qz-btn {
 .q-mark {
   margin-left: auto;
   font-family: var(--serif);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.1em;
   color: var(--ink-faint);
   white-space: nowrap;
@@ -1604,7 +1627,7 @@ button.qz-btn {
 .q.is-wrong .q-mark { color: var(--ink); }
 
 .q-stem {
-  font-size: clamp(1rem, 2.1vw, 1.06rem);
+  font-size: var(--fs-lg);
   line-height: 1.95;
   color: var(--ink);
   margin: 0 0 14px;
@@ -1674,7 +1697,7 @@ button.qz-btn {
   flex: none;
   width: 1.5em;
   font-family: var(--serif);
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   color: var(--accent-soft);
   line-height: 1.7;
   transition: color .2s ease;
@@ -1695,7 +1718,7 @@ button.qz-btn {
 .q-opt:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .q-hint {
-  font-size: 0.74rem;
+  font-size: var(--fs-sm);
   color: var(--ink-faint);
   line-height: 1.8;
   margin: 10px 0 0;
@@ -1718,7 +1741,7 @@ button.qz-btn {
 }
 
 .q-input:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
-.q-input::placeholder { color: var(--accent-soft); font-size: 0.88rem; }
+.q-input::placeholder { color: var(--accent-soft); font-size: var(--fs-sm); }
 .q-input[disabled] { color: var(--ink-soft); }
 
 /* 解析 */
@@ -1728,7 +1751,7 @@ button.qz-btn {
 .q-sol > summary {
   list-style: none;
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.1em;
   color: var(--ink-faint);
   padding: 5px 0;
@@ -1741,7 +1764,7 @@ button.qz-btn {
 
 .q-sol > summary::before {
   content: "＋";
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--accent-soft);
 }
 
@@ -1750,7 +1773,7 @@ button.qz-btn {
 .q-sol-body {
   padding: 6px 0 2px 14px;
   border-left: 1px solid var(--rule);
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   line-height: 1.95;
   color: var(--ink-soft);
 }
@@ -1760,7 +1783,7 @@ button.qz-btn {
 
 .q-given {
   margin: 12px 0 0;
-  font-size: 0.84rem;
+  font-size: var(--fs-sm);
   color: var(--ink-faint);
   letter-spacing: 0.02em;
 }
@@ -1777,7 +1800,7 @@ button.qz-btn {
 }
 
 .result-label {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.16em;
   color: var(--accent);
   margin: 0 0 8px;
@@ -1799,7 +1822,7 @@ button.qz-btn {
   flex-wrap: wrap;
   gap: 6px 20px;
   margin-top: 14px;
-  font-size: 0.76rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.06em;
   color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
@@ -1813,7 +1836,7 @@ button.qz-btn {
   gap: 10px;
   padding: 8px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
 }
 
@@ -1830,7 +1853,7 @@ button.qz-btn {
 
 .result-foot {
   margin: clamp(18px, 2.6vw, 24px) 0 0;
-  font-size: 0.76rem;
+  font-size: var(--fs-sm);
   line-height: 1.9;
   color: var(--ink-faint);
   max-width: 40em;
@@ -1891,7 +1914,7 @@ button.qz-btn {
 
 .desk-no {
   font-family: var(--serif);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.1em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -1899,14 +1922,14 @@ button.qz-btn {
 
 .desk-body h3 {
   font-family: var(--serif);
-  font-size: clamp(1.02rem, 2.4vw, 1.14rem);
+  font-size: var(--fs-lg);
   font-weight: 600;
   margin: 0 0 6px;
   color: var(--ink);
 }
 
 .desk-body p {
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   line-height: 1.85;
   color: var(--ink-soft);
   margin: 0;
@@ -1921,7 +1944,7 @@ button.qz-btn {
   min-height: 44px;
   padding: 0 2px;
   font-family: var(--serif);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--ink);
   border-bottom: 1px solid var(--rule-dark);
   white-space: nowrap;
@@ -1932,7 +1955,7 @@ button.qz-btn {
 
 .desk-foot {
   margin: 18px 0 0;
-  font-size: 0.84rem;
+  font-size: var(--fs-sm);
   color: var(--ink-faint);
 }
 
@@ -1940,7 +1963,7 @@ button.qz-btn {
 
 .desk-terms {
   margin: 14px 0 0;
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   line-height: 1.9;
   color: var(--ink-faint);
   max-width: 44em;
@@ -1961,7 +1984,7 @@ button.qz-btn {
 }
 
 .field > label {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.1em;
   color: var(--ink-faint);
   padding-top: 11px;
@@ -1970,7 +1993,7 @@ button.qz-btn {
 
 .field-opt {
   display: block;
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   color: var(--accent-soft);
   margin-top: 2px;
@@ -2003,12 +2026,12 @@ button.qz-btn {
 }
 
 .field input::placeholder,
-.field textarea::placeholder { color: var(--accent-soft); font-size: 0.88rem; }
+.field textarea::placeholder { color: var(--accent-soft); font-size: var(--fs-sm); }
 
 .field-err {
   grid-column: 2;
   margin: 6px 0 0;
-  font-size: 0.76rem;
+  font-size: var(--fs-sm);
   color: var(--error);
 }
 
@@ -2017,7 +2040,7 @@ button.qz-btn {
 
 .field-hint {
   margin: 8px 0 0;
-  font-size: 0.74rem;
+  font-size: var(--fs-sm);
   line-height: 1.8;
   color: var(--ink-faint);
 }
@@ -2034,7 +2057,7 @@ button.qz-btn {
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--rule-dark);
-  font-size: 0.84rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   cursor: pointer;
   touch-action: manipulation;
@@ -2053,7 +2076,7 @@ button.qz-btn {
 
 .apply-terms {
   margin: 18px 0 0;
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   line-height: 1.9;
   color: var(--ink-faint);
   max-width: 44em;
@@ -2077,13 +2100,13 @@ button.qz-btn {
   margin-top: clamp(20px, 3vw, 26px);
 }
 
-.apply-state { font-size: 0.8rem; color: var(--ink-faint); }
+.apply-state { font-size: var(--fs-sm); color: var(--ink-faint); }
 
 .apply-err {
   margin-top: 18px;
   padding-left: 14px;
   border-left: 2px solid var(--error);
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   line-height: 1.9;
   color: var(--ink-soft);
 }
@@ -2103,7 +2126,7 @@ button.qz-btn {
   border-radius: 999px;
   color: var(--paper);
   font-family: var(--serif);
-  font-size: 0.92rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -2121,7 +2144,7 @@ button.qz-btn {
   border-radius: 999px;
   padding: 9px 18px;
   font-family: var(--sans);
-  font-size: 0.84rem;
+  font-size: var(--fs-sm);
   color: var(--ink-soft);
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
@@ -2141,7 +2164,7 @@ button.qz-btn {
 
 .receipt-label {
   display: block;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.16em;
   color: var(--accent);
   margin-bottom: 4px;
@@ -2150,7 +2173,7 @@ button.qz-btn {
 .receipt-code {
   display: block;
   font-family: var(--serif);
-  font-size: clamp(1.2rem, 3.4vw, 1.44rem);
+  font-size: var(--fs-xl);
   font-weight: 600;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
@@ -2162,7 +2185,7 @@ button.qz-btn {
   display: grid;
   grid-template-columns: 3.6em 1fr;
   gap: 6px 14px;
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
   margin: 0 0 16px;
 }
 
@@ -2171,7 +2194,7 @@ button.qz-btn {
 
 .receipt-note {
   margin: 0 0 10px;
-  font-size: 0.84rem;
+  font-size: var(--fs-sm);
   line-height: 1.9;
   color: var(--ink-soft);
 }
@@ -2195,14 +2218,14 @@ button.qz-btn {
 .records-who {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.02rem;
+  font-size: var(--fs-lg);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
 
 .records-h2 {
   font-family: var(--serif);
-  font-size: 0.94rem;
+  font-size: var(--fs-lg);
   font-weight: 600;
   margin: clamp(22px, 3vw, 28px) 0 6px;
   color: var(--ink);
@@ -2216,7 +2239,7 @@ button.qz-btn {
   gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.86rem;
+  font-size: var(--fs-sm);
 }
 
 .records-code {
@@ -2261,7 +2284,7 @@ button.qz-btn {
 }
 
 .dlg-kicker {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.16em;
   color: var(--accent);
 }
@@ -2274,7 +2297,7 @@ button.qz-btn {
   border-radius: 0;
   padding: 6px 0;
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: var(--fs-sm);
   color: var(--ink-faint);
   cursor: pointer;
 }
@@ -2360,7 +2383,7 @@ html.dlg-open { overflow: hidden; }
   margin: 0 0 clamp(14px, 2vw, 20px);
   padding: 0;
   border: 0;
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--ink-faint);
 }
@@ -2374,7 +2397,7 @@ html.dlg-open { overflow: hidden; }
 .qz-id-form .apply { margin-top: 0; }
 
 .apply-compact .field { padding: 9px 0; }
-.apply-compact .apply-terms { margin-top: 10px; font-size: 0.72rem; }
+.apply-compact .apply-terms { margin-top: 10px; font-size: var(--fs-xs); }
 
 /* 登记方式：两行，选中时左侧竖线 */
 .mode { display: grid; gap: 6px; padding: 2px 0 4px; }
@@ -2409,14 +2432,14 @@ html.dlg-open { overflow: hidden; }
 .mode-t {
   display: block;
   font-family: var(--serif);
-  font-size: 0.97rem;
+  font-size: var(--fs-base);
   color: var(--ink-soft);
 }
 
 .mode-d {
   display: block;
   margin-top: 3px;
-  font-size: 0.76rem;
+  font-size: var(--fs-sm);
   line-height: 1.75;
   color: var(--ink-faint);
 }
@@ -2428,7 +2451,7 @@ html.dlg-open { overflow: hidden; }
 .field-req {
   display: block;
   margin-top: 2px;
-  font-size: 0.66rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   color: var(--accent);
 }
@@ -2444,7 +2467,7 @@ html.dlg-open { overflow: hidden; }
   border-top: 1px solid var(--rule);
 }
 
-.qz-claim-q { margin: 0 0 10px; font-size: 0.86rem; line-height: 1.8; color: var(--ink-soft); }
+.qz-claim-q { margin: 0 0 10px; font-size: var(--fs-sm); line-height: 1.8; color: var(--ink-soft); }
 .qz-claim-q .field-opt { display: inline; margin: 0 0 0 8px; }
 
 .qz-claim-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -2464,7 +2487,7 @@ html.dlg-open { overflow: hidden; }
 }
 
 .qz-claim-in input:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
-.qz-claim-in input::placeholder { color: var(--accent-soft); font-size: 0.88rem; }
+.qz-claim-in input::placeholder { color: var(--accent-soft); font-size: var(--fs-sm); }
 
 
 /* 题干配图：几何题的图，限宽、左对齐 */
