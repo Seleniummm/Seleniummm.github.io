@@ -133,14 +133,14 @@
   // 注意：Gitee raw 的 Content-Type 是 octet-stream，点击即下载
   var BASE = 'https://gitee.com/Seleniummm/materials/raw/master/';
   var GROUPS = [
-    { key: 'plan',    label: '培养工程', re: /^plan(\.pdf)?$/i },
+    { key: 'plan',    label: '培养工程', re: /^plan-a5\.pdf$/i },
     { key: 'handout', label: '讲义', re: /^(handout|jiangyi|lecture)/i },
     { key: 'quiz',    label: '测验', re: /^(quiz|test|ceyan)/i },
     { key: 'notes',   label: '手稿', re: /^(note|notes|draft|shougao|manuscript)/i }
   ];
 
   // 文件名不好看时在这里换成中文
-  var LABELS = { 'plan.pdf': '拔尖创新人才早期贯通培养工程——化学竞赛方向' };
+  var LABELS = { 'plan-a5.pdf': '拔尖创新人才早期贯通培养工程——化学竞赛方向' };
 
   var listEl = document.getElementById('list');
   var tipEl = document.getElementById('tip');
@@ -211,7 +211,9 @@
       .then(function (d) {
         var files = (d.tree || [])
           .filter(function (f) { return f.type === 'blob' && /\.pdf$/i.test(f.path); })
-          .map(function (f) { return { name: f.path, size: f.size }; });
+          .map(function (f) { return { name: f.path, size: f.size }; })
+          // Gitee 上的旧版 plan.pdf 已由 plan-a5.pdf 取代（平台不支持同名覆盖/网页删二进制），不再列出
+          .filter(function (f) { return f.name.toLowerCase() !== 'plan.pdf'; });
         if (!files.length) throw new Error('empty');
         render(files);
       })
