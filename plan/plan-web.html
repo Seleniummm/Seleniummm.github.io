@@ -140,6 +140,9 @@ h2.sec-t .n,h3.sec-t .n{
 .stat .big{font-size:clamp(23px,3.8vw,31px);font-weight:800;color:var(--blue);line-height:1;}
 .stat .big small{font-size:13px;font-weight:600;margin-left:2px;}
 .stat .cap{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.5;}
+/* 2.1 指标卡小字：略收字号并加宽内宽，长句在逗号/顿号处换行，避免末字落单 */
+#s3 .stat{padding-left:8px;padding-right:8px;}
+#s3 .stat .cap{font-size:11.5px;line-height:1.6;}
 
 /* ---------- 表格 ---------- */
 .tb{width:100%;border-collapse:collapse;font-size:14.5px;}
@@ -285,7 +288,7 @@ ul.ticks li.now::before{background:var(--gold);top:22px;}
   </section>
   <section class="sec" id="s2">
     <h3 class="sec-t"><span class="n">1.2</span>贯通培养的学术与升学价值</h3>
-    <p class="lead">在现行拔尖创新人才选拔机制下，本工程的核心作用在于提前完成学科语言转换，减少进入高中阶段后因知识跃迁导致的适应性波动。</p>
+    <p class="lead">在现行拔尖创新人才培养机制下，本工程的核心作用在于提前完成学科语言转换，减少进入高中阶段后因知识跃迁导致的适应性波动。</p>
       <div class="grid2">
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0d3b66" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div><h3>学科纵深</h3><p>系统覆盖物理化学原理、结构化学、分析化学、元素化学与有机化学主干，建立高于课内的分析框架。</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#12805c" stroke-width="2"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div><h3>升学适配</h3><p>竞赛经历与学科能力可为强基计划、综合评价及高校专项选拔提供支撑。</p></div>
@@ -303,13 +306,13 @@ ul.ticks li.now::before{background:var(--gold);top:22px;}
   </header>
   <section class="sec" id="s3">
     <h3 class="sec-t"><span class="n">2.1</span>培养目标与七阶段推进序列</h3>
-    <p class="lead">“303 计划”设定明确的执行锚点：<b style="color:#c0392b">零基础准入，经两学年贯通周期（共 303 课时）系统训练，于高一学年 9 月参加全国高中学生化学竞赛初赛</b>。单次课时长 3.5 小时，兼顾周末与寒暑假集中排课。</p>
+    <p class="lead">“303 计划”设定明确的执行锚点：<b style="color:#c0392b">零基础开始，经两学年贯通周期（共 303 课时）系统训练，于高一学年 9 月参加全国高中学生化学竞赛初赛</b>。单次课时长 3.5 小时，兼顾周末与寒暑假集中排课。</p>
 
       <div class="stat-row">
-        <div class="stat"><div class="big">303<small>课时</small></div><div class="cap">含 236 课时内容与 67 课时测试、讲评及阶段测评</div></div>
-        <div class="stat"><div class="big">7<small>阶段</small></div><div class="cap">初二上 → 初三下，难度逐步提升</div></div>
+        <div class="stat"><div class="big">303<small>课时</small></div><div class="cap">含 236 课时内容与 67 课时测试、<br>讲评及阶段测评</div></div>
+        <div class="stat"><div class="big">7<small>阶段</small></div><div class="cap">初二上 → 初三下，<br>难度逐步提升</div></div>
         <div class="stat"><div class="big">3.5<small>小时</small></div><div class="cap">适配深度推导与专题讲评</div></div>
-        <div class="stat"><div class="big">0<small>基础</small></div><div class="cap">化学从基础概念起步，择优分层</div></div>
+        <div class="stat"><div class="big">0<small>基础</small></div><div class="cap">化学从基础概念起步，<br>择优分层</div></div>
       </div>
 
       <div class="chart-scroll"><svg viewBox="0 0 660 320" style="width:100%;height:auto;">
@@ -408,7 +411,7 @@ ul.ticks li.now::before{background:var(--gold);top:22px;}
     <h3 class="sec-t"><span class="n">3.1</span>教学节奏与测评闭环</h3>
     <p class="lead">为防止知识断层与盲区累积，本工程将测评嵌入日常教学，形成可追踪的反馈机制。</p>
       <div class="grid2">
-        <div class="card"><h3>① 高频诊断（初二下—初二暑假）</h3><p>平均每 3–4 节新课安排 1 次测试，及时隔离概念误区。</p></div>
+        <div class="card"><h3>① 高频诊断（初二下至暑假）</h3><p>平均每 3–4 节新课安排 1 次测试，及时隔离概念误区。</p></div>
         <div class="card"><h3>② 七课循环（初三主阶段）</h3><p>以 7 次课为单元（5 节新课 + 1 次测试 + 1 次讲评），控制知识债累积。</p></div>
         <div class="card"><h3>③ 跨章组合卷</h3><p>有机化学按 2–4 章合并命制综合卷，检验多步反应与结构关联能力。</p></div>
         <div class="card gold"><h3>④ 春季联考仿真（初三下）</h3><p>每 7 次课组织全真联考与讲评，校准考场时间分配与答题规范。</p></div>
