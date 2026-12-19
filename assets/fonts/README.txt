@@ -23,13 +23,13 @@ OFL 全文：https://openfontlicense.org/
 banner/noto-serif-sc-400.woff2 / banner/noto-serif-sc-600.woff2
   Noto Serif SC（思源宋体），覆盖首页文案的新增字符（含「孩子」等）。
   用途：横幅版标题回退字体（Windows 上标题优先用系统字体华文中宋 STZhongsong）。
-  说明：按 index.html 2026-12-18 新版文案子集化（668 字），约 105KB × 2；与主字体分开存放。
+  说明：按 index.html 2026-12-19 新版文案子集化（647 字），约 103–104KB × 2；与主字体分开存放。
 
 home/noto-sans-sc-home.woff2（可变字重 100–900，约 139KB）
   Noto Sans SC（思源黑体），首页「字体方案 E」的界面与正文用字。
   许可：SIL OFL 1.1
   来源：Windows 自带 NotoSansSC-VF.ttf（同 fonts.google.com/noto/specimen/Noto+Sans+SC）
-  说明：按 index.html 实际用字（2026-12-18 为 670 字）子集化；只在首页 @font-face 中引用。
+  说明：按 index.html 实际用字（2026-12-19 为 651 字）子集化；只在首页 @font-face 中引用。
 
 注意：华文中宋（STZhongsong）是 Windows 系统字体，未嵌入网页；Mac / iOS / 安卓
       会按 font-family 顺序回退到 Noto Serif SC Banner（思源宋体）。
