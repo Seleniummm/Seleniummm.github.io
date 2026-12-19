@@ -155,7 +155,7 @@ p:last-child { margin-bottom: 0; }
   font-size: 1.125rem;
   color: var(--ink-soft);
   line-height: 1.9;
-  max-width: 760px;
+  max-width: none;
 }
 
 /* ---------- 短行控制 ----------
@@ -574,7 +574,7 @@ h1, h2, h3 { text-wrap: balance; }
   opacity: 0.7;
 }
 
-.story-item { margin-bottom: clamp(30px, 4.4vw, 46px); }
+.story-item { margin-bottom: 1.8em; }
 .story-item:last-child { margin-bottom: 0; }
 
 .story-item p { color: var(--ink-soft); }
@@ -621,8 +621,8 @@ h1, h2, h3 { text-wrap: balance; }
 
 .story-split .split-text p:last-child { margin-bottom: 0; }
 
-.split-text p { line-height: 1.85; margin-bottom: 1.05em; }
-.split-text p.first { margin-bottom: 1.05em; }
+.split-text p { line-height: 1.85; margin-bottom: 0; }
+.split-text p.first { margin-bottom: 0; }
 
 .split-figure { margin: 0; }
 
@@ -725,16 +725,16 @@ h1, h2, h3 { text-wrap: balance; }
 
 .program-lead {
   font-family: var(--serif);
-  font-size: clamp(1.125rem, 2.35vw, 1.25rem);
-  line-height: 1.95;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+  line-height: 1.85;
+  font-weight: 400;
+  color: var(--ink-soft);
   max-width: 42.2em;
   margin: 0 0 1.05em;
 }
 
 .program-pivot {
-  font-size: clamp(1.0625rem, 2.2vw, 1.1875rem);
+  font-size: inherit;
   font-weight: 400;
   color: var(--ink-soft);
   margin: clamp(14px, 2vw, 20px) 0 0;
@@ -1283,6 +1283,9 @@ h1, h2, h3 { text-wrap: balance; }
   grid-template-columns: repeat(auto-fit, minmax(296px, 1fr));
   gap: clamp(18px, 2.6vw, 30px);
 }
+
+/* 仅最后一条问答占满整行，回答保持单行；其余保持两列排版 */
+.faq-item:last-child { grid-column: 1 / -1; }
 
 .faq-item {
   border-top: 1px solid var(--rule);
