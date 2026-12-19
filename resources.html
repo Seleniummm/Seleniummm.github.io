@@ -184,7 +184,11 @@
         var m = label.match(/^(handout|quiz|note|notes|draft|test)-(\d+)-(.+)$/i);
         if (m) label = m[2] + '　' + m[3];
         if (LABELS[f.name.toLowerCase()]) label = LABELS[f.name.toLowerCase()];
-        html += '<a class="res-item" href="' + BASE + encodeURIComponent(f.name) + '"'
+        // 培养工程 PDF 直接走本站 plan/plan-a5.pdf（与首页「下载 PDF」同一份），不再依赖 Gitee 上的旧版
+        var href = f.name.toLowerCase() === 'plan-a5.pdf'
+          ? 'plan/plan-a5.pdf'
+          : BASE + encodeURIComponent(f.name);
+        html += '<a class="res-item" href="' + href + '"'
               + ' target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">';
         html += '<span class="res-name">' + label + '</span>';
         html += '<span class="res-size">' + fmtSize(f.size) + '</span>';
